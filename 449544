@@ -1,0 +1,42 @@
+# ShanAI_Basic_math
+# ____________________
+
+# Plus
+
+def Pluse(x, y):
+    return x + y
+
+# Minus
+
+def minus(x, y):
+    return x - y
+
+# Multiplication
+
+def Mlp(x, y):
+    return x * y
+
+# Division
+
+def Divide(x, y):
+    return x / y
+
+# Power
+
+def Power(x, y):
+    return x ** y
+
+# Radical / nth root
+
+def nth_root(x, n, tolerance=1e-10):
+    if x < 0 and n % 2 == 0:
+        raise ValueError("Cannot compute even root of a negative number")
+    if x == 0:
+        return 0
+
+    guess = x
+    while True:
+        next_guess = ((n - 1) * guess + x / (guess ** (n - 1))) / n
+        if abs(guess - next_guess) < tolerance:
+            return next_guess
+        guess = next_guess
